@@ -1,0 +1,24 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error | Scout Education')}"></head>
+<body>
+<div class="banner1">
+	<div th:replace="~{fragments/layout :: header(${null}, 'header')}"></div>
+	<div th:replace="~{fragments/layout :: navbar('')}"></div>
+</div>
+
+<div class="about">
+	<div class="container text-center" style="padding: 60px 15px;">
+		<h2>Oops! Something went wrong.</h2>
+		<p th:text="${status != null ? 'Error ' + status + (error != null ? ' — ' + error : '') : 'The page you requested could not be displayed.'}">
+			The page you requested could not be displayed.
+		</p>
+		<p style="margin-top: 25px;">
+			<a class="btn btn-primary" th:href="@{/RegimentEducation}">Back to Home</a>
+		</p>
+	</div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer(${null})}"></div>
+</body>
+</html>

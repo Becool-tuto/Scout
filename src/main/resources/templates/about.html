@@ -1,311 +1,134 @@
-<!--Author: W3layouts
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
--->
 <!DOCTYPE HTML>
-<html>
-<head>
-<title>Donate a Society and People Category Flat Bootstrap Responsive  Website Template | About :: w3layouts</title>
-<link href="/css/bootstrap.css" rel="stylesheet" type="text/css" media="all"/>
-<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-<script src="/js/jquery-1.11.0.min.js"></script>
-<!-- Custom Theme files -->
-<link href="/css/style.css" rel="stylesheet" type="text/css" media="all"/>
-<!-- Custom Theme files -->
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="keywords" content="Donate Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template, 
-Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
-<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-<!--Google Fonts-->
-<link href='//fonts.googleapis.com/css?family=Karla:400,700' rel='stylesheet' type='text/css'/>
-<link href='//fonts.googleapis.com/css?family=Archivo+Narrow:400,700' rel='stylesheet' type='text/css'/>
-<!--google fonts-->
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${(regiment != null and regiment.name != null ? regiment.name : 'Scout Education') + ' | About'})}"></head>
 <body>
-<!--banner start here-->
 <div class="banner1">
-	<div class="header1">
-   <div class="container">
-     <div class="header-main">
-	   <div class="logo">
-	     <h1><a href="index.html">Donate</a></h1>
-	   </div>
-	   <div class="header-icons">
-	   	 <ul>
-	   	 	<li><a href="#" class="fb"> </a></li>
-	   	 	<li><a href="#" class="twit"> </a></li>
-	   	 	<li><a href="#" class="gmail"> </a></li>
-	   	 	<li><a href="#" class="dri"> </a></li>
-	   	 </ul>
-	   </div>
-	    <div class="clearfix"> </div>
-      </div>
-    </div>
-  </div>
-<div class="top-nav-main">
-<div class="top-nav">
-            	<span class="menu"> <img src="/images/icon.png" alt=""/></span>	
-				<ul class="res">
-					<li><a href="index.html"><i class="glyphicon glyphicon-home"> </i>Home</a></li>
-					<li><a class="active" href="about.html"><i class="glyphicon glyphicon-user"> </i>About</a></li>					
-					<li><a href="shortcodes.html"><i class="glyphicon glyphicon-list-alt"> </i>Short Codes</a></li>
-					<li><a href="blog.html"><i class="glyphicon glyphicon-picture"> </i>Blog</a></li>
-					<li><a href="contact.html"><i class="glyphicon glyphicon-envelope"> </i>Contact</a></li>
-				</ul>
-				<!-- script-for-menu -->
-							 <script>
-							   $( "span.menu" ).click(function() {
-								 $( "ul.res" ).slideToggle( 300, function() {
-								 // Animation complete.
-								  });
-								 });
-							</script>
-			<!-- /script-for-menu -->
-	  </div>
-  </div>		
-</div>	
-<!--banner end here-->
-<!--about start here-->
+	<div th:replace="~{fragments/layout :: header(${regiment}, 'header1')}"></div>
+	<div class="top-nav-main">
+		<div th:replace="~{fragments/layout :: navbar('about')}"></div>
+	</div>
+</div>
+
 <div class="about">
 	<div class="container">
 		<div class="about-main">
 			<div class="about-top">
-				<h2>About</h2>
-				<p> </p>
+				<h2>About <span th:text="${regiment != null and regiment.name != null ? regiment.name : 'Us'}">Us</span></h2>
+				<p th:text="${regiment != null and regiment.whoweare != null ? regiment.whoweare : 'Empowering young people through scouting, leadership, and community service.'}">
+					Empowering young people through scouting, leadership, and community service.
+				</p>
 			</div>
 			<div class="about-bottom-main">
 				<div class="about-bot">
-			  		<div class="col-md-6 about-bot-left">
-			  			<div class="col-md-4 advan-cup">
-			  				<a href="#" rel="title" class="zoom-mask">
-							    <span class="glyphicon glyphicon-education hovicon effect-4 sub-b" aria-hidden="true"> </span>
-						       </a>
-			  			</div>
-			  			 <div class="col-md-8 advan-text">
-				  				<h4>There are variations</h4>
-				  				<p>But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete</p>
-			  			 </div>	
-			  		  <div class="clearfix"> </div>
-			  		</div>
-			  		<div class="col-md-6 about-bot-right">
-			  			<div class="col-md-4 advan-cup">
-			  				<a href="#" rel="title" class="zoom-mask"> 
-							       <span class="glyphicon glyphicon-leaf hovicon effect-4 sub-b" aria-hidden="true"> </span>
-						       </a>
-			  			</div>
-			  			 <div class="col-md-8 advan-text">
-				  				<h4>There are variations</h4>
-				  				<p>But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete</p>
-			  			 </div>	
-			  		  <div class="clearfix"> </div>
-			  		</div>
-			  		<div class="clearfix"> </div>
-			  	</div>
-			  	<div class="about-bot">
-			  		<div class="col-md-6 about-bot-left">
-			  			<div class="col-md-4 advan-cup">
-			  				<a href="#" rel="title" class="zoom-mask">
-			  					 <span class="glyphicon glyphicon-piggy-bank hovicon effect-4 sub-b" aria-hidden="true"> </span>							       
-						       </a>
-			  			</div>
-			  			 <div class="col-md-8 advan-text">
-				  				<h4>There are variations</h4>
-				  				<p>But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete</p>
-			  			 </div>	
-			  		  <div class="clearfix"> </div>
-			  		</div>
-			  		<div class="col-md-6 about-bot-right">
-			  			<div class="col-md-4 advan-cup">
-			  				<a href="#" rel="title" class="zoom-mask">
-							       <span class="glyphicon glyphicon-eye-open hovicon effect-4 sub-b" aria-hidden="true"> </span>
-						       </a>
-			  			</div>
-			  			 <div class="col-md-8 advan-text">
-				  				<h4>There are variations</h4>
-				  				<p>But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete</p>
-			  			 </div>	
-			  		  <div class="clearfix"> </div>
-			  		</div>
-			  		<div class="clearfix"> </div>
-			  	</div>
-			</div>
-		</div>
-	</div>
-</div>
-<!--about end here-->
-<!--testimonial start here-->
-<div class="testimonial">
-	<div class="container">
-		<div class="testimonial-main">
-			<h3>Testimonial</h3>
-			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-		</div>
-	</div>
-</div>
-<!--testimonial end here-->
-<!--team start here-->
-<div class="team">
-	<div class="container">
-		<div class="team-main">
-			<div class="team-top" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInDown;">
-				<h3>Volunteers</h3>
-				
-			</div>
-			<div class="team-bottom" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInRight;">
-			  <div class="col-md-3 team-grids">
-			    <!-- normal -->
-			    <div class="ih-item circle effect5"><a href="#">
-			        <div class="img"><img src="/images/t1.jpg" alt="img" class="img-responsive"/></div>
-			        <div class="info">
-			          <div class="info-back">
-			            <h3>Malorum</h3>		          
-			          </div>			          
-			        </div></a></div>
-			        <div class="team-bottom">
-			        	  <p>On the other hand, we denounce with righteous indignation.</p>
-			        	  <ul>
-			        	  	<li><a href="#" class="fa"> </a></li>
-			        	  	<li><a href="#" class="tw"> </a></li>
-			        	  	<li><a href="#" class="g"> </a></li>
-			        	  </ul>
-			        </div>
-			        
-			    <!-- end normal -->
-			   </div>
-			  <div class="col-md-3 team-grids">
-			   <!-- normal -->
-			    <div class="ih-item circle effect5"><a href="#">
-			        <div class="img"><img src="/images/t2.jpg" alt="img" class="img-responsive"/></div>
-			        <div class="info">
-			          <div class="info-back">
-			            <h3>Bonorum</h3>		           	            
-			          </div>
-			        </div></a></div>
-			        <div class="team-bottom">
-			        	  <p>On the other hand, we denounce with righteous indignation.</p>
-			        	  <ul>
-			        	  	<li><a href="#" class="fa"> </a></li>
-			        	  	<li><a href="#" class="tw"> </a></li>
-			        	  	<li><a href="#" class="g"> </a></li>
-			        	  </ul>
-			        </div>
-			    <!-- end normal -->		 
-			  </div>
-			  <div class="col-md-3 team-grids">
-			    <!-- normal -->
-			    <div class="ih-item circle effect5"><a href="#">
-			        <div class="img"><img src="/images/t3.jpg" alt="img" class="img-responsive"/></div>
-			        <div class="info">
-			          <div class="info-back">
-			            <h3>Finibus</h3>			       
-			          </div>
-			        </div></a></div>
-			        <div class="team-bottom">
-			        	  <p>On the other hand, we denounce with righteous indignation.</p>
-			        	  <ul>
-			        	  	<li><a href="#" class="fa"> </a></li>
-			        	  	<li><a href="#" class="tw"> </a></li>
-			        	  	<li><a href="#" class="g"> </a></li>
-			        	  </ul>
-			        </div>
-			    <!-- end normal -->
-			  </div>
-			   <div class="col-md-3 team-grids">
-			    <!-- normal -->
-			    <div class="ih-item circle effect5"><a href="#">
-			        <div class="img"><img src="/images/t4.jpg" alt="img" class="img-responsive"/></div>
-			        <div class="info">
-			          <div class="info-back">
-			            <h3>Rackham</h3>		           
-			          </div>
-			        </div></a></div>
-			        <div class="team-bottom">
-			        	  <p>On the other hand, we denounce with righteous indignation.</p>
-			        	  <ul>
-			        	  	<li><a href="#" class="fa"> </a></li>
-			        	  	<li><a href="#" class="tw"> </a></li>
-			        	  	<li><a href="#" class="g"> </a></li>
-			        	  </ul>
-			        </div>
-			    <!-- end normal -->			 
-			  </div>
-			</div>
-		</div>
-	</div>
-</div>
-<!--team end here-->
-<!--footer start here-->
-<div class="footer">
-	<div class="container">
-		<div class="footer-main">
-			<div class="col-md-4 ftr-grid">
-				<h3>Navigation</h3>
-				<ul>
-					<li><a href="index.html">Home</a></li>
-					<li><a href="about.html">About</a></li>
-					<li><a href="shortcodes.html">Short Codes</a></li>
-					<li><a href="blog.html">Blog</a></li>
-					<li><a href="contact.html">Contact</a></li>
-				</ul>
-			</div>
-			<div class="col-md-4 ftr-grid">
-				<h3>Latest Tweet</h3>
-				<div class="tweets">
-					<div class="tweet-icon">
-						<span class="tweet-img"> </span>
+					<div class="col-md-6 about-bot-left">
+						<div class="col-md-4 advan-cup">
+							<span class="glyphicon glyphicon-education hovicon effect-4 sub-b" aria-hidden="true"> </span>
+						</div>
+						<div class="col-md-8 advan-text">
+							<h4>Character &amp; Learning</h4>
+							<p>Hands-on workshops and outdoor skills that help youth grow with confidence.</p>
+						</div>
+						<div class="clearfix"> </div>
 					</div>
-					<div class="tweet-text">
-						<p>Lorem ipsum</p>
+					<div class="col-md-6 about-bot-right">
+						<div class="col-md-4 advan-cup">
+							<span class="glyphicon glyphicon-leaf hovicon effect-4 sub-b" aria-hidden="true"> </span>
+						</div>
+						<div class="col-md-8 advan-text">
+							<h4>Nature &amp; Camping</h4>
+							<p>Seasonal camps and hikes encouraging respect for the environment.</p>
+						</div>
+						<div class="clearfix"> </div>
 					</div>
 					<div class="clearfix"> </div>
 				</div>
-				<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur But I must explain to you how all this mistaken.</p>
+				<div class="about-bot">
+					<div class="col-md-6 about-bot-left">
+						<div class="col-md-4 advan-cup">
+							<span class="glyphicon glyphicon-heart hovicon effect-4 sub-b" aria-hidden="true"> </span>
+						</div>
+						<div class="col-md-8 advan-text">
+							<h4>Community Service</h4>
+							<p>Local solidarity drives and volunteering led by our scout groups.</p>
+						</div>
+						<div class="clearfix"> </div>
+					</div>
+					<div class="col-md-6 about-bot-right">
+						<div class="col-md-4 advan-cup">
+							<span class="glyphicon glyphicon-eye-open hovicon effect-4 sub-b" aria-hidden="true"> </span>
+						</div>
+						<div class="col-md-8 advan-text">
+							<h4>Active Groups</h4>
+							<p><span th:text="${#lists.size(groups)}">0</span> groups currently active across our regiment.</p>
+						</div>
+						<div class="clearfix"> </div>
+					</div>
+					<div class="clearfix"> </div>
+				</div>
 			</div>
-			<div class="col-md-4 ftr-grid">
-				<h3>Keep In Touch</h3>
-				<div class="ftr-icons">
-			    	  	 <div class="ftr-iblock">
-			        	   <span class="glyphicon glyphicon-map-marker">  </span>
-			        	 </div>
-			        	 <div class="ftr-text">
-			        	 	<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
-			        	 </div>
-			        	 <div class="clearfix"> </div>
-			   </div>
-			   <div class="ftr-icons">
-			    	  	 <div class="ftr-iblock">
-			        	   <span class="glyphicon glyphicon-earphone">  </span>
-			        	 </div>
-			        	 <div class="ftr-text">
-			        	 	<p>+12 894 8579</p>
-			        	 </div>
-			        	 <div class="clearfix"> </div>
-			   </div>
-			   <div class="ftr-icons">
-			    	  	 <div class="ftr-iblock">
-			        	   <span class="glyphicon glyphicon-envelope">  </span>
-			        	 </div>
-			        	 <div class="ftr-text">
-			        	 	<p><a href="mailto:info@example.com">lorem@example.com</a></p>
-			        	 </div>
-			        	 <div class="clearfix"> </div>
-			   </div>
-			</div>
-			<div class="clearfix"> </div>		
 		</div>
 	</div>
 </div>
-<!--footer end here-->
-<!--copy rights start here-->
-<div class="copy-right">
+
+<div class="testimonial">
 	<div class="container">
-		 <div class="copy-rights-main">
-    	    <p>© 2016 Donate. All Rights Reserved | Design by  <a href="http://w3layouts.com/" target="_blank">W3layouts</a> </p>
-    	 </div>
-    </div>
+		<div class="testimonial-main">
+			<h3>Our Mission</h3>
+			<p>Building responsible, compassionate, and active citizens through the Scout Promise and Law.</p>
+		</div>
+	</div>
 </div>
-<!--copy right end here-->
+
+<div class="team">
+	<div class="container">
+		<div class="team-main">
+			<div class="team-top">
+				<h3>Our Leaders &amp; Volunteers</h3>
+			</div>
+			<div class="team-bottom">
+				<div class="col-md-3 team-grids" th:each="chef, stat : ${chefs}">
+					<div class="ih-item circle effect5">
+						<a th:href="@{/RegimentEducation/contact}">
+							<div class="img">
+								<img th:src="@{'/images/t' + ${(stat.index % 4) + 1} + '.jpg'}" th:alt="${chef.fullName}" class="img-responsive"/>
+							</div>
+							<div class="info">
+								<div class="info-back">
+									<h3 th:text="${chef.firstName}">Leader</h3>
+								</div>
+							</div>
+						</a>
+					</div>
+					<div class="team-bottom">
+						<h4 th:text="${chef.fullName}">Full Name</h4>
+						<p>
+							<span th:if="${chef.role != null and !chef.role.isBlank()}" th:text="${chef.role}">Leader</span>
+							<span th:if="${chef.group != null and chef.group.name != null}">
+								— <span th:text="${chef.group.name}">Group</span>
+							</span>
+						</p>
+						<ul>
+							<li th:if="${chef.link != null and chef.link.facebook != null and !chef.link.facebook.isBlank()}">
+								<a th:href="${chef.link.facebook}" class="fa" target="_blank" rel="noopener noreferrer"> </a>
+							</li>
+							<li th:if="${chef.link != null and chef.link.twitter != null and !chef.link.twitter.isBlank()}">
+								<a th:href="${chef.link.twitter}" class="tw" target="_blank" rel="noopener noreferrer"> </a>
+							</li>
+							<li th:if="${chef.link != null and chef.link.email != null and !chef.link.email.isBlank()}">
+								<a th:href="${'mailto:' + chef.link.email}" class="g"> </a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-md-12 text-center" th:if="${#lists.isEmpty(chefs)}">
+					<p>No leaders registered yet. Visit <a th:href="@{/RegimentEducation/admin}">Manage</a> to add team members.</p>
+				</div>
+				<div class="clearfix"> </div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer(${regiment})}"></div>
 </body>
 </html>
