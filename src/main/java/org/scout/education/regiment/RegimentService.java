@@ -3,9 +3,11 @@ package org.scout.education.regiment;
 import java.util.List;
 import java.util.Optional;
 
+import org.scout.education.regiment.internal.ChefMapper;
 import org.scout.education.regiment.internal.IChefRepo;
 import org.scout.education.regiment.internal.IGroupRepo;
 import org.scout.education.regiment.internal.IRegimentRepo;
+import org.scout.education.regiment.internal.RegimentMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,11 +18,20 @@ public class RegimentService {
 	private final IRegimentRepo regimentRepo;
 	private final IGroupRepo groupRepo;
 	private final IChefRepo chefRepo;
+	private final ChefMapper chefMapper;
+	private final RegimentMapper regimentMapper;
 
-	public RegimentService(IRegimentRepo regimentRepo, IGroupRepo groupRepo, IChefRepo chefRepo) {
+	public RegimentService(
+			IRegimentRepo regimentRepo,
+			IGroupRepo groupRepo,
+			IChefRepo chefRepo,
+			ChefMapper chefMapper,
+			RegimentMapper regimentMapper) {
 		this.regimentRepo = regimentRepo;
 		this.groupRepo = groupRepo;
 		this.chefRepo = chefRepo;
+		this.chefMapper = chefMapper;
+		this.regimentMapper = regimentMapper;
 	}
 
 	public Regiment getPrimaryRegiment() {
@@ -45,23 +56,7 @@ public class RegimentService {
 		if (regiment == null) {
 			regiment = new Regiment();
 		}
-		regiment.setName(incoming.getName());
-		regiment.setAdresse(incoming.getAdresse());
-		regiment.setTelphone(incoming.getTelphone());
-		regiment.setWhoweare(incoming.getWhoweare());
-
-		SocialMedia social = regiment.getLink();
-		if (social == null) {
-			social = new SocialMedia();
-		}
-		if (incoming.getLink() != null) {
-			social.setEmail(incoming.getLink().getEmail());
-			social.setFacebook(incoming.getLink().getFacebook());
-			social.setInstagramme(incoming.getLink().getInstagramme());
-			social.setTwitter(incoming.getLink().getTwitter());
-			social.setGplus(incoming.getLink().getGplus());
-		}
-		regiment.setLink(social);
+		regimentMapper.applyUpdate(regiment, incoming);
 		return regimentRepo.save(regiment);
 	}
 
@@ -83,33 +78,14 @@ public class RegimentService {
 	}
 
 	@Transactional
-	public Chef createChef(String firstName, String lastName, String role, String telphone, String adresse, Long groupId, String email, String facebook, String twitter) {
-		Group group = groupId != null ? groupRepo.findById(groupId).orElse(null) : null;
-		SocialMedia social = null;
-		if (hasText(email) || hasText(facebook) || hasText(twitter)) {
-			social = new SocialMedia(trimOrNull(email), trimOrNull(facebook), null, null, trimOrNull(twitter));
-		}
-		Chef chef = new Chef(
-				firstName.trim(),
-				lastName.trim(),
-				trimOrNull(role),
-				social,
-				trimOrNull(adresse),
-				trimOrNull(telphone),
-				group);
+	public Chef createChef(CreateChefRequest request) {
+		Group group = request.groupId() != null ? groupRepo.findById(request.groupId()).orElse(null) : null;
+		Chef chef = chefMapper.toEntity(request, group);
 		return chefRepo.save(chef);
 	}
 
 	@Transactional
 	public void deleteChef(Long id) {
 		chefRepo.deleteById(id);
-	}
-
-	private static boolean hasText(String value) {
-		return value != null && !value.isBlank();
-	}
-
-	private static String trimOrNull(String value) {
-		return hasText(value) ? value.trim() : null;
 	}
 }

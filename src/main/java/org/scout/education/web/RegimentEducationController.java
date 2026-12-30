@@ -2,6 +2,7 @@ package org.scout.education.web;
 
 import org.scout.education.contact.ContactMessage;
 import org.scout.education.contact.ContactService;
+import org.scout.education.regiment.CreateChefRequest;
 import org.scout.education.regiment.Regiment;
 import org.scout.education.regiment.RegimentService;
 import org.scout.education.regiment.SocialMedia;
@@ -138,22 +139,12 @@ public class RegimentEducationController {
 	}
 
 	@PostMapping("/RegimentEducation/admin/chefs")
-	public String addChef(
-			@RequestParam("firstName") String firstName,
-			@RequestParam("lastName") String lastName,
-			@RequestParam(value = "role", required = false) String role,
-			@RequestParam(value = "telphone", required = false) String telphone,
-			@RequestParam(value = "adresse", required = false) String adresse,
-			@RequestParam(value = "groupId", required = false) Long groupId,
-			@RequestParam(value = "email", required = false) String email,
-			@RequestParam(value = "facebook", required = false) String facebook,
-			@RequestParam(value = "twitter", required = false) String twitter,
-			RedirectAttributes redirectAttributes) {
-		if (isBlank(firstName) || isBlank(lastName)) {
+	public String addChef(CreateChefRequest request, RedirectAttributes redirectAttributes) {
+		if (isBlank(request.firstName()) || isBlank(request.lastName())) {
 			redirectAttributes.addFlashAttribute("errorMessage", "First name and last name are required.");
 			return "redirect:/RegimentEducation/admin";
 		}
-		regimentService.createChef(firstName, lastName, role, telphone, adresse, groupId, email, facebook, twitter);
+		regimentService.createChef(request);
 		redirectAttributes.addFlashAttribute("successMessage", "Leader added.");
 		return "redirect:/RegimentEducation/admin";
 	}

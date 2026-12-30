@@ -24,6 +24,7 @@
 		<java.version>25</java.version>
 		<postgresql.version>42.7.12</postgresql.version>
 		<spring-modulith.version>1.4.14</spring-modulith.version>
+		<mapstruct.version>1.7.0</mapstruct.version>
 	</properties>
 
 	<dependencyManagement>
@@ -94,6 +95,11 @@
 			<artifactId>spring-modulith-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+			<version>${mapstruct.version}</version>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -104,6 +110,13 @@
 				<version>3.14.1</version>
 				<configuration>
 					<release>${java.version}</release>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.mapstruct</groupId>
+							<artifactId>mapstruct-processor</artifactId>
+							<version>${mapstruct.version}</version>
+						</path>
+					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
 			<plugin>

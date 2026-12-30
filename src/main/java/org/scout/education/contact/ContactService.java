@@ -2,6 +2,7 @@ package org.scout.education.contact;
 
 import java.util.List;
 
+import org.scout.education.contact.internal.ContactMapper;
 import org.scout.education.contact.internal.IContactMessageRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,9 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class ContactService {
 
 	private final IContactMessageRepo contactMessageRepo;
+	private final ContactMapper contactMapper;
 
-	public ContactService(IContactMessageRepo contactMessageRepo) {
+	public ContactService(IContactMessageRepo contactMessageRepo, ContactMapper contactMapper) {
 		this.contactMessageRepo = contactMessageRepo;
+		this.contactMapper = contactMapper;
 	}
 
 	public List<ContactMessage> getAllMessages() {
@@ -22,15 +25,7 @@ public class ContactService {
 
 	@Transactional
 	public ContactMessage saveMessage(ContactMessage message) {
-		message.setName(message.getName().trim());
-		message.setEmail(message.getEmail().trim());
-		message.setUrl(trimOrNull(message.getUrl()));
-		message.setSubject(trimOrNull(message.getSubject()));
-		message.setMessage(message.getMessage().trim());
+		contactMapper.normalize(message, message);
 		return contactMessageRepo.save(message);
-	}
-
-	private static String trimOrNull(String value) {
-		return (value != null && !value.isBlank()) ? value.trim() : null;
 	}
 }

@@ -92,4 +92,22 @@ public class RegimentEducationControllerTest {
 				.andExpect(flash().attributeExists("successMessage"));
 		assertEquals(before + 1, regimentService.getAllGroups().size());
 	}
+
+	@Test
+	void adminCanCreateChefUsingRecordBinding() throws Exception {
+		int before = regimentService.getAllChefs().size();
+		Long groupId = regimentService.getAllGroups().get(0).getId();
+		mockMvc.perform(post("/RegimentEducation/admin/chefs")
+						.param("firstName", "Karim")
+						.param("lastName", "Haddad")
+						.param("role", "Assistant Leader")
+						.param("telphone", "+216 20 200 200")
+						.param("adresse", "Sfax")
+						.param("groupId", groupId.toString())
+						.param("email", "karim@example.com"))
+				.andExpect(status().is3xxRedirection())
+				.andExpect(redirectedUrl("/RegimentEducation/admin"))
+				.andExpect(flash().attributeExists("successMessage"));
+		assertEquals(before + 1, regimentService.getAllChefs().size());
+	}
 }
